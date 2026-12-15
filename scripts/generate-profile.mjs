@@ -9,7 +9,7 @@ if (token) headers.Authorization = `Bearer ${token}`;
 
 const esc = (value) => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 const n = (value) => Number(value || 0).toLocaleString("en-IN");
-const palette = { bg: "#0b1220", panel: "#111c2d", panel2: "#16243a", text: "#dce8f7", muted: "#8ba3be", green: "#39d98a", teal: "#23b5d3", blue: "#628cff", yellow: "#f3c969", red: "#ff6b81", grid: "#1b3048" };
+const palette = { bg: "#07111f", panel: "#0c1a2a", panel2: "#102338", text: "#edf6ff", muted: "#91a8bf", green: "#63e6be", teal: "#75d7ff", blue: "#8da7ff", yellow: "#f2d27a", red: "#ff8e9e", grid: "#1a3046" };
 
 async function github(path) {
   const response = await fetch(`https://api.github.com${path}`, { headers });
@@ -41,7 +41,7 @@ async function collect() {
   }
 }
 
-const shell = (width, height, title, body, extra = "") => `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(title)}"><title>${esc(title)}</title><style>text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.muted{fill:${palette.muted}}.text{fill:${palette.text}}.green{fill:${palette.green}}.teal{fill:${palette.teal}}.blue{fill:${palette.blue}}.yellow{fill:${palette.yellow}}.panel{fill:${palette.panel};stroke:${palette.grid}}.sq{shape-rendering:crispEdges}</style><rect width="100%" height="100%" rx="18" fill="${palette.bg}"/>${body}${extra}</svg>`;
+const shell = (width, height, title, body, extra = "") => `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(title)}"><title>${esc(title)}</title><defs><linearGradient id="wash" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0c1a2a"/><stop offset="1" stop-color="#07111f"/></linearGradient><pattern id="micro" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#193048" stroke-opacity=".20"/></pattern></defs><style>text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.1px}.muted{fill:${palette.muted}}.text{fill:${palette.text}}.green{fill:${palette.green}}.teal{fill:${palette.teal}}.blue{fill:${palette.blue}}.yellow{fill:${palette.yellow}}.panel{fill:url(#wash);stroke:#1b3850;stroke-width:1}.sq{shape-rendering:crispEdges}</style><rect width="100%" height="100%" rx="18" fill="${palette.bg}"/><rect x="1" y="1" width="${width-2}" height="${height-2}" rx="17" fill="url(#micro)" stroke="#173149"/><rect x="18" y="18" width="${width-36}" height="${height-36}" rx="14" fill="none" stroke="#173149"/>${body}<circle cx="38" cy="31" r="4" fill="${palette.red}"/><circle cx="52" cy="31" r="4" fill="${palette.yellow}"/><circle cx="66" cy="31" r="4" fill="${palette.green}"/>${extra}</svg>`;
 const rect = (x, y, w, h, fill, r = 3, cls = "") => `<rect class="${cls}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}"/>`;
 const text = (x, y, value, size = 14, cls = "text", weight = 400) => `<text x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" class="${cls}">${esc(value)}</text>`;
 
@@ -50,7 +50,7 @@ function squareGrid(x, y, cols, rows, size, gap, seed = 7, active = palette.gree
   for (let row = 0; row < rows; row++) for (let col = 0; col < cols; col++) {
     const on = ((row * 17 + col * 31 + seed * 13) % 11) < 4;
     const delay = ((row * cols + col) % 42) * 0.035;
-    out += `<rect class="sq" x="${x + col * (size + gap)}" y="${y + row * (size + gap)}" width="${size}" height="${size}" rx="2" fill="${on ? active : palette.grid}" opacity="${on ? 0.9 : 0.55}"><animate attributeName="opacity" values="${on ? "0.18;0.95;0.95;0.18" : "0.35;0.55;0.35"}" dur="4.8s" begin="${delay}s" repeatCount="indefinite"/></rect>`;
+    out += `<rect class="sq" x="${x + col * (size + gap)}" y="${y + row * (size + gap)}" width="${size}" height="${size}" rx="2" fill="${on ? active : palette.grid}" opacity="${on ? 0.82 : 0.38}"><animate attributeName="opacity" values="${on ? "0.18;0.95;0.95;0.18" : "0.35;0.55;0.35"}" dur="4.8s" begin="${delay}s" repeatCount="indefinite"/></rect>`;
   }
   return out;
 }
@@ -58,7 +58,7 @@ function squareGrid(x, y, cols, rows, size, gap, seed = 7, active = palette.gree
 function header() {
   const face = squareGrid(32, 46, 10, 10, 9, 2, 4, palette.teal);
   const mini = squareGrid(370, 28, 28, 5, 8, 3, 12, palette.green);
-  return shell(900, 180, `${profile.name} animated GitHub profile`, `${rect(18, 18, 864, 144, palette.panel, 14)}${face}${text(160, 70, "HELLO, WORLD", 13, "green", 700)}${text(160, 108, profile.name.toUpperCase(), 32, "text", 800)}${text(160, 135, "student • developer • builder", 14, "muted")}${mini}${text(690, 88, "@" + profile.username, 14, "teal", 700)}${text(690, 116, "profile README", 12, "muted")}`);
+  return shell(900, 180, `${profile.name} animated GitHub profile`, `${rect(18, 18, 864, 144, palette.panel, 14)}${face}${text(160, 70, "HELLO, WORLD", 13, "green", 700)}${text(160, 108, profile.name.toUpperCase(), 28, "text", 800)}${text(160, 135, "student • developer • builder", 14, "muted")}${mini}${text(690, 88, "@" + profile.username, 13, "teal", 700)}${text(690, 116, "profile README", 12, "muted")}`);
 }
 
 function about() {
@@ -77,8 +77,8 @@ function stack() {
 
 function stats(data) {
   const items = [["REPOSITORIES", data.repos, palette.green], ["STARS", data.stars, palette.yellow], ["FORKS", data.forks, palette.teal], ["ISSUES", data.openIssues, palette.blue]];
-  let body = `${rect(18, 18, 864, 220, palette.panel, 14)}${text(42, 50, "GITHUB STATS", 14, "green", 700)}${text(42, 76, `synced ${data.updated}`, 12, "muted")}`;
-  items.forEach(([label, value, color], i) => { const x = 54 + i * 205; const tower = Math.min(7, Math.max(1, Number(value) || 1)); body += `${text(x, 106, label, 11, "muted", 700)}${text(x, 137, n(value), 26, "text", 800)}`; for (let j = 0; j < tower; j++) body += rect(x, 155 + (6 - j) * 9, 126, 6, color, 2); });
+  let body = `${rect(18, 18, 864, 220, palette.panel, 14)}${text(42, 50, "GITHUB STATS", 13, "green", 700)}${text(42, 76, `synced ${data.updated}`, 12, "muted")}`;
+  items.forEach(([label, value, color], i) => { const x = 54 + i * 205; const tower = Math.min(7, Math.max(1, Number(value) || 1)); body += `${text(x, 106, label, 11, "muted", 700)}${text(x, 137, n(value), 23, "text", 800)}`; for (let j = 0; j < tower; j++) body += rect(x, 155 + (6 - j) * 9, 126, 6, color, 2); });
   return shell(900, 256, "GitHub statistics", body);
 }
 
