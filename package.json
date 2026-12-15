@@ -1,12 +1,12 @@
 {
-  "name": "aathishg-github-profile",
-  "version": "1.0.0",
+  "name": "aathishg-profile-cards",
   "private": true,
   "type": "module",
-  "scripts": {
-    "generate": "node scripts/generate-profile.mjs"
-  },
-  "engines": {
-    "node": ">=22"
+  "engines": {"node": ">=22"},
+  "scripts": {"fetch": "node profile/fetch.mjs", "render": "node profile/render.mjs", "build": "npm run fetch && npm run render"},
+  "dependencies": {
+    "sharp": "0.33.5",
+    "simple-icons": "13.8.0",
+    "subset-font": "2.10.0"
   }
 }

@@ -1,0 +1,26 @@
+{
+  "username": "AathishG-001",
+  "shortName": "AATHISH",
+  "name": "Aathish G",
+  "role": "MBA Student at National Institute of Technology, Tiruchirappalli",
+  "location": "Erode, Tamil Nadu, India",
+  "avatar": null,
+  "about": [
+    {"message": "building practical web tools for campus communities", "date": "now"},
+    {"message": "learning TypeScript, authentication and payment flows", "date": "this week"},
+    {"message": "shipped Nisadya and DoMS project platforms", "date": "recently"},
+    {"message": "started shipping web projects during my MBA", "date": "the beginning"}
+  ],
+  "stack": ["HTML", "CSS", "JavaScript", "TypeScript", "Git", "GitHub", "Vercel"],
+  "projects": [
+    {"name": "nitt-doms-47", "url": "https://github.com/AathishG-001/nitt-doms-47", "description": "A TypeScript project for the NITT DoMS 47 community.", "language": "TypeScript", "tags": ["TypeScript", "NITT"]},
+    {"name": "doms-auth", "url": "https://github.com/AathishG-001/doms-auth", "description": "An authentication-focused project for DoMS web workflows.", "language": "JavaScript", "tags": ["JavaScript", "Auth"]},
+    {"name": "nisadya", "url": "https://github.com/AathishG-001/nisadya", "description": "A deployed web experience available on Vercel.", "language": "HTML", "tags": ["HTML", "Vercel"]},
+    {"name": "nisadya-pay", "url": "https://github.com/AathishG-001/nisadya-pay", "description": "A JavaScript project exploring payment experiences.", "language": "JavaScript", "tags": ["JavaScript", "Payments"]}
+  ],
+  "links": [
+    {"label": "GitHub", "url": "https://github.com/AathishG-001", "icon": "GH"},
+    {"label": "LinkedIn", "url": "https://linkedin.com/in/aathishg", "icon": "in"},
+    {"label": "Email", "url": "mailto:215125001@nitt.edu", "icon": "@"}
+  ]
+}
