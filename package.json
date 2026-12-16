@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "engines": {"node": ">=22"},
-  "scripts": {"fetch": "node profile/fetch.mjs", "render": "node profile/render.mjs", "build": "npm run fetch && npm run render"},
+  "scripts": {"fetch": "node profile/fetch.mjs", "render": "node profile/render.mjs", "build": "npm run fetch && npm run subset-font && npm run render && npm run validate && npm run preview", "subset-font": "node profile/subset-font.mjs", "validate": "node profile/validate.mjs", "preview": "node profile/preview.mjs"},
   "dependencies": {
     "sharp": "0.33.5",
     "simple-icons": "13.8.0",
