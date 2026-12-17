@@ -1,7 +1,7 @@
 import { readdir, readFile } from 'node:fs/promises';
 const dir = new URL('./cards/', import.meta.url);
 const files = (await readdir(dir)).filter(f => f.endsWith('.svg'));
-if (files.length !== 28) throw new Error(`Expected 28 SVG cards, found ${files.length}`);
+if (files.length !== 24) throw new Error(`Expected 24 SVG cards, found ${files.length}`);
 for (const file of files) {
   const s = await readFile(new URL(file, dir), 'utf8');
   if (!s.startsWith('<svg') || !s.endsWith('</svg>')) throw new Error(`${file}: malformed SVG wrapper`);

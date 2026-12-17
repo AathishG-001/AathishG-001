@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, unlink, writeFile } from "node:fs/promises";
 import sharp from "sharp";
 import { siGithub, siLinkedin } from "simple-icons";
 import config from "./config.json" with { type: "json" };
@@ -10,8 +10,8 @@ const cards = new URL("./cards/", import.meta.url);
 await mkdir(cards, { recursive: true });
 
 const themes = {
-  light: { bg: "#FBF4EE", panel: "#FFFDFC", border: "#E8D6CF", text: "#231315", secondary: "#775F5A", muted: "#F2E5DF", accent: "#D91E28", accent2: "#F08A80", deep: "#8F1017", grid: "#EAD7D0" },
-  dark: { bg: "#150B0C", panel: "#1C1011", border: "#392326", text: "#FFF7F1", secondary: "#B69C97", muted: "#291719", accent: "#FF5A5E", accent2: "#B92A30", deep: "#7B1017", grid: "#452629" }
+  light: { bg: "#F7EFE5", panel: "#FFF9F0", border: "#E6D2C2", text: "#25181B", secondary: "#765D59", muted: "#F0DFD0", accent: "#C94B3C", accent2: "#E5A13B", deep: "#5D263A", grid: "#E4C9B7" },
+  dark: { bg: "#171012", panel: "#211619", border: "#473035", text: "#FFF4E8", secondary: "#C2A39A", muted: "#332125", accent: "#E86A54", accent2: "#E5A13B", deep: "#8D4055", grid: "#55343A" }
 };
 
 const esc = s => String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
@@ -24,7 +24,7 @@ const seed = s => [...s].reduce((a, c) => a + c.charCodeAt(0), 0);
 function svg(w, h, title, body, c) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(title)}"><title>${esc(title)}</title><style>
 @font-face{font-family:'JetBrains Mono';src:url(data:font/woff2;base64,${fontBase64}) format('woff2');font-weight:400;font-style:normal;font-display:block}
-text{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;letter-spacing:.05px}.mono{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.2px}.text{fill:${c.text}}.secondary{fill:${c.secondary}}.accent{fill:${c.accent}}.card{fill:${c.panel};stroke:${c.border};stroke-width:2}.sq{opacity:1;animation:drift 14s ease-in-out infinite}.static{opacity:1}@keyframes drift{0%,70%{opacity:1;transform:translateY(0)}82%,88%{opacity:.18;transform:translateY(-2px)}96%,100%{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){.sq{animation:none!important;opacity:1!important;transform:none!important}}
+text{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;letter-spacing:.05px}.mono{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.2px}.text{fill:${c.text}}.secondary{fill:${c.secondary}}.accent{fill:${c.accent}}.card{fill:${c.panel};stroke:${c.border};stroke-width:2}.sq{opacity:1;animation:drift 8s ease-in-out infinite;transform-origin:center}.static{opacity:1}.pulse{animation:pulse 3.8s ease-in-out infinite}.orbit{transform-origin:1075px 178px;animation:orbit 12s linear infinite}.scan{stroke-dasharray:18 12;animation:scan 5s ease-in-out infinite}@keyframes drift{0%,58%{opacity:1;transform:translateY(0) scale(1)}68%,78%{opacity:.28;transform:translateY(-3px) scale(.88)}90%,100%{opacity:1;transform:translateY(0) scale(1)}}@keyframes pulse{0%,100%{opacity:.55;transform:scaleX(1)}50%{opacity:1;transform:scaleX(1.35)}}@keyframes orbit{to{transform:rotate(360deg)}}@keyframes scan{0%,100%{stroke-dashoffset:0;opacity:.55}50%{stroke-dashoffset:-60;opacity:1}}@media(prefers-reduced-motion:reduce){.sq,.pulse,.orbit,.scan{animation:none!important;opacity:1!important;transform:none!important}}
 </style>${body}</svg>`;
 }
 
@@ -48,7 +48,7 @@ function pixelName(x, y, name, c) {
 }
 function iconPath(label) { return label === "GitHub" ? siGithub.path : label === "LinkedIn" ? siLinkedin.path : null; }
 function sample(c) { return ""; }
-function avatar(c) { return `${rect(950, 84, 250, 210, c.muted, 18)}${circle(1075, 178, 67, c.panel, `stroke="${c.border}" stroke-width="2"`)}${circle(1075, 178, 53, "none", `stroke="${c.accent2}" stroke-width="2" stroke-dasharray="4 8" class="sq"`)}${t(1075, 190, "AG", 38, 800, "accent", "middle")}${t(1075, 238, "PHOTO PLACEHOLDER", 9, 800, "secondary", "middle")}`; }
+function avatar(c) { return `${rect(950, 84, 250, 210, c.muted, 18)}${circle(1075, 178, 67, c.panel, `stroke="${c.border}" stroke-width="2"`)}${circle(1075, 178, 53, "none", `stroke="${c.accent2}" stroke-width="2" stroke-dasharray="4 8" class="orbit"`)}${t(1075, 190, "AG", 38, 800, "accent", "middle")}${t(1075, 238, "PHOTO PLACEHOLDER", 9, 800, "secondary", "middle")}`; }
 
 function header(c) {
   let inner = sample(c) + t(54, 91, "HELLO, I'M", 12, 800, "accent") + pixelName(54, 125, config.shortName, c) + t(54, 206, config.role, 19, 650) + t(54, 242, config.location, 15, 500, "secondary") + line(54, 279, 650, 279, c.border) + t(54, 316, "Building useful web experiences for people and places around me.", 14, 500, "secondary") + t(54, 350, "MBA · NIT Tiruchirappalli", 11, 800, "accent", "start") + avatar(c);
@@ -56,12 +56,12 @@ function header(c) {
 }
 function about(c) {
   let inner = t(54, 70, "A little context", 25, 750) + t(54, 101, "A student builder focused on practical digital products.", 14, 500, "secondary");
-  config.about.slice(0, 4).forEach((a, i) => { const x = 54 + i * 292; const words = String(a.message).split(" "); const chunks = []; for (let j = 0; j < words.length; j += 4) chunks.push(words.slice(j, j + 4).join(" ")); inner += line(x, 142, x + 210, 142, i === 0 ? c.accent : c.border, i === 0 ? 3 : 1) + t(x, 169, a.date.toUpperCase(), 10, 800, "accent"); chunks.slice(0, 3).forEach((chunk, n) => { inner += t(x, 196 + n * 17, chunk, 11, 600); }); if (i < 3) inner += line(x + 240, 158, x + 240, 221, c.border); });
+  config.about.slice(0, 4).forEach((a, i) => { const x = 54 + i * 292; const words = String(a.message).split(" "); const chunks = []; for (let j = 0; j < words.length; j += 4) chunks.push(words.slice(j, j + 4).join(" ")); inner += line(x, 142, x + 210, 142, i === 0 ? c.accent : c.border, i === 0 ? 3 : 1, i === 0 ? `class="scan"` : "") + t(x, 169, a.date.toUpperCase(), 10, 800, "accent"); chunks.slice(0, 3).forEach((chunk, n) => { inner += t(x, 196 + n * 17, chunk, 11, 600); }); if (i < 3) inner += line(x + 240, 158, x + 240, 221, c.border); });
   return svg(1280, 245, "About Aathish G", shell(1280, 245, "profile / about", c, inner), c);
 }
 function stack(c) {
   let inner = t(54, 87, "The stack", 24, 750) + t(54, 116, "Tools I reach for when I want to ship.", 13, 500, "secondary");
-  config.stack.forEach((v, i) => { const x = 54 + (i % 8) * 148, y = 148 + Math.floor(i / 8) * 45; inner += rect(x, y, 128, 30, i % 3 === 0 ? c.muted : c.bg, 15) + rect(x + 10, y + 9, 12, 12, [c.accent, c.accent2, c.deep][i % 3], 4) + t(x + 31, y + 20, v, 11, 700); });
+  config.stack.forEach((v, i) => { const x = 54 + (i % 8) * 148, y = 148 + Math.floor(i / 8) * 45; inner += rect(x, y, 128, 30, i % 3 === 0 ? c.muted : c.bg, 15, `class="sq" style="animation-delay:${i * .16}s"`) + rect(x + 10, y + 9, 12, 12, [c.accent, c.accent2, c.deep][i % 3], 4) + t(x + 31, y + 20, v, 11, 700); });
   return svg(1280, 245, "Technology stack", shell(1280, 245, "profile / stack", c, inner), c);
 }
 function stats(c) {
@@ -84,25 +84,25 @@ function project(c, p, i) {
   let inner = t(42, 89, `0${i + 1}`, 12, 800, "accent") + t(42, 123, p.name, 24, 750) + t(42, 154, p.description, 12, 500, "secondary") + line(42, 177, 588, 177, c.border) + rect(42, 197, 9, 9, [c.accent, c.accent2, c.deep][i % 3], 3) + t(62, 206, p.language, 11, 750) + t(500, 206, "VIEW REPO ↗", 10, 800, "accent", "end");
   return svg(630, 235, p.name, shell(630, 235, "selected project", c, inner), c);
 }
-function link(c, l, i) {
-  const path = iconPath(l.label); let inner = rect(38, 61, 34, 34, [c.accent, c.accent2, c.deep][i % 3], 10) + (path ? `<svg x="46" y="69" width="18" height="18" viewBox="0 0 24 24" fill="${c.panel}"><path d="${path}"/></svg>` : t(55, 84, l.icon, 13, 800, "text", "middle")) + t(88, 75, l.label, 14, 800) + t(88, 94, l.label === "Email" ? "write to me" : "open profile", 10, 500, "secondary");
-  return svg(300, 130, l.label, shell(300, 130, "connect", c, inner), c);
+function socials(c) {
+  let inner = t(54, 70, "Keep in touch", 21, 750) + t(54, 96, "A few useful places to find me.", 12, 500, "secondary");
+  config.links.forEach((l, i) => { const x = 390 + i * 270, path = iconPath(l.label); inner += line(x - 24, 58, x - 24, 112, c.border); inner += rect(x, 68, 28, 28, [c.accent, c.accent2, c.deep][i % 3], 8); inner += path ? `<svg x="${x + 6}" y="${74}" width="16" height="16" viewBox="0 0 24 24" fill="${c.panel}"><path d="${path}"/></svg>` : t(x + 14, 87, l.icon, 12, 800, "text", "middle"); inner += t(x + 42, 82, l.label, 12, 800) + t(x + 42, 99, l.label === "Email" ? "email me" : "view profile", 9, 500, "secondary"); });
+  return svg(1280, 145, "Contact links", shell(1280, 145, "connect", c, inner), c);
 }
 function footer(c) {
   let inner = t(54, 86, "Thanks for stopping by.", 25, 750) + t(54, 119, "More experiments are on the way.", 13, 500, "secondary") + t(1220, 106, "AATHISH / 2026", 10, 800, "accent", "end") + line(54, 153, 1226, 153, c.border);
   return svg(1280, 195, "Aathish G profile footer", shell(1280, 195, "end of README", c, inner), c);
 }
 
-const renderers = { header, about, stack, stats, languages, streak, footer };
+const renderers = { header, about, stack, stats, languages, streak, socials, footer };
 for (const [name, fn] of Object.entries(renderers)) for (const [mode, c] of Object.entries(themes)) await writeFile(new URL(`./${name}-${mode}.svg`, cards), fn(c));
 for (let i = 0; i < config.projects.length; i++) for (const [mode, c] of Object.entries(themes)) await writeFile(new URL(`./project-${i + 1}-${mode}.svg`, cards), project(c, config.projects[i], i));
-for (let i = 0; i < config.links.length; i++) for (const [mode, c] of Object.entries(themes)) await writeFile(new URL(`./link-${i + 1}-${mode}.svg`, cards), link(c, config.links[i], i));
+for (const file of await readdir(cards)) if (file.startsWith("link-") && file.endsWith(".svg")) await unlink(new URL(`./${file}`, cards));
 
 const picture = (name, alt, href = "") => `${href ? `<a href="${esc(href)}">` : ""}<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/${name}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/${name}-light.svg"><img src="./profile/cards/${name}-light.svg" width="100%" alt="${esc(alt)}"></picture>${href ? "</a>" : ""}`;
 let readme = `<!-- Generated by profile/render.mjs. Edit only profile/config.json. -->\n${picture("header", "Animated Aathish G profile header")}\n\n${picture("about", "Animated about card")}\n\n${picture("stack", "Animated technology stack card")}\n\n${picture("stats", "GitHub statistics card")}\n\n${picture("languages", "Languages card")}\n\n${picture("streak", "Animated yearly contribution activity")}\n\n<h3>Selected projects</h3>\n`;
 for (let i = 0; i < 4; i++) readme += `${picture(`project-${i + 1}`, `Project ${config.projects[i].name}`, config.projects[i].url)}\n\n`;
-readme += `<h3>Connect</h3>\n`;
-for (let i = 0; i < config.links.length; i++) readme += `${picture(`link-${i + 1}`, `${config.links[i].label} link`, config.links[i].url)}\n\n`;
+readme += `${picture("socials", "Contact links")}\n\n`;
 readme += `${picture("footer", "Profile footer")}\n`;
 await writeFile(new URL("../README.md", import.meta.url), readme);
 console.log("Rendered editorial light/dark cards and README");
