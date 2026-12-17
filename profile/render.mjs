@@ -29,7 +29,7 @@ text{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,
 }
 
 function shell(w, h, label, c, inner) {
-  return `${rect(1, 1, w - 2, h - 2, c.panel, 20, `stroke="${c.border}"`)}${line(36, 48, w - 36, 48, c.border, 1)}${t(40, 31, label.toUpperCase(), 10, 700, "secondary")}<circle cx="${w - 52}" cy="25" r="4" fill="${c.accent}"/>${inner}`;
+  return `${rect(1, 1, w - 2, h - 2, c.panel, 20, `stroke="${c.border}"`)}${rect(36, 24, 76, 4, c.accent, 2)}${inner}`;
 }
 function squareGrid(x, y, cols, rows, size, gap, c, textSeed = "grid", ratio = .42) {
   let out = "", s = seed(textSeed);
@@ -47,7 +47,7 @@ function pixelName(x, y, name, c) {
   return out;
 }
 function iconPath(label) { return label === "GitHub" ? siGithub.path : label === "LinkedIn" ? siLinkedin.path : null; }
-function sample(c) { return data.sample ? `${rect(1050, 15, 170, 25, c.muted, 12)}${t(1135, 32, "SAMPLE DATA", 9, 800, "secondary", "middle")}` : ""; }
+function sample(c) { return ""; }
 function avatar(c) { return `${rect(950, 84, 250, 210, c.muted, 18)}${circle(1075, 178, 67, c.panel, `stroke="${c.border}" stroke-width="2"`)}${circle(1075, 178, 53, "none", `stroke="${c.accent2}" stroke-width="2" stroke-dasharray="4 8" class="sq"`)}${t(1075, 190, "AG", 38, 800, "accent", "middle")}${t(1075, 238, "PHOTO PLACEHOLDER", 9, 800, "secondary", "middle")}`; }
 
 function header(c) {
@@ -55,9 +55,9 @@ function header(c) {
   return svg(1280, 390, "Aathish G GitHub profile", shell(1280, 390, "Aathish G / profile", c, inner), c);
 }
 function about(c) {
-  let inner = t(54, 88, "A little context", 25, 750) + t(54, 119, "A student builder focused on practical digital products.", 14, 500, "secondary");
-  config.about.slice(0, 4).forEach((a, i) => { const x = 54 + i * 292; const words = String(a.message).split(" "); const chunks = []; for (let j = 0; j < words.length; j += 4) chunks.push(words.slice(j, j + 4).join(" ")); inner += line(x, 164, x + 210, 164, i === 0 ? c.accent : c.border, i === 0 ? 3 : 1) + t(x, 191, a.date.toUpperCase(), 10, 800, "accent"); chunks.slice(0, 3).forEach((chunk, n) => { inner += t(x, 218 + n * 17, chunk, 11, 600); }); if (i < 3) inner += line(x + 240, 180, x + 240, 243, c.border); });
-  return svg(1280, 270, "About Aathish G", shell(1280, 270, "profile / about", c, inner), c);
+  let inner = t(54, 70, "A little context", 25, 750) + t(54, 101, "A student builder focused on practical digital products.", 14, 500, "secondary");
+  config.about.slice(0, 4).forEach((a, i) => { const x = 54 + i * 292; const words = String(a.message).split(" "); const chunks = []; for (let j = 0; j < words.length; j += 4) chunks.push(words.slice(j, j + 4).join(" ")); inner += line(x, 142, x + 210, 142, i === 0 ? c.accent : c.border, i === 0 ? 3 : 1) + t(x, 169, a.date.toUpperCase(), 10, 800, "accent"); chunks.slice(0, 3).forEach((chunk, n) => { inner += t(x, 196 + n * 17, chunk, 11, 600); }); if (i < 3) inner += line(x + 240, 158, x + 240, 221, c.border); });
+  return svg(1280, 245, "About Aathish G", shell(1280, 245, "profile / about", c, inner), c);
 }
 function stack(c) {
   let inner = t(54, 87, "The stack", 24, 750) + t(54, 116, "Tools I reach for when I want to ship.", 13, 500, "secondary");
